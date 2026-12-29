@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "includeEntryExports": true,
+  "entry": [],
+  "ignoreDependencies": ["eslint-config-prettier"]
+}
