@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Owlev Builds
 
-## Getting Started
+The portfolio of a software engineer who builds websites, mobile apps and custom software. Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
-First, run the development server:
+## Getting started
+
+You need the Node.js version in [`.nvmrc`](.nvmrc).
 
 ```bash
+nvm use
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path                   | What it holds                                             |
+| ---------------------- | --------------------------------------------------------- |
+| `app/`                 | Routes, the root layout and global styles                 |
+| `components/home/`     | Homepage sections                                         |
+| `components/projects/` | Project list, cards and project page                      |
+| `components/art/`      | Illustrations drawn in code                               |
+| `components/ui/`       | Shared pieces such as buttons, badges, icons and the logo |
+| `content/`             | The text and data shown on the site                       |
+| `public/`              | Images and background artwork                             |
 
-## Learn More
+The routes are `/`, `/projects` and `/projects/[slug]`.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Most updates only need a change in `content/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **`site.ts`**: name, tagline, email, GitHub link and photo.
+- **`about.ts`**: introduction and work history.
+- **`projects.ts`**: projects. Set `featured` on one project for the large homepage card, and `onHomepage` for the small ones. Each `slug` becomes the page URL.
+- **`tools.ts`**: the tool cluster on the homepage.
 
-## Deploy on Vercel
+### Tool cluster
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`tools.ts` has three lists:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `tools`: each tool's name, logo path and position, measured from the center of a 620 x 620 grid.
+- `toolLinks`: the curves that join two tools.
+- `dendrites`: the small decorative branches around a tool.
+
+`toolLinks` and `dendrites` refer to tools by name, so the names must match an entry in `tools` exactly. A name that doesn't match throws `Unknown tool: <name>`. When you rename or remove a tool, update all three lists.
+
+## Scripts
+
+| Command                | What it does                                            |
+| ---------------------- | ------------------------------------------------------- |
+| `npm run dev`          | Start the development server                            |
+| `npm run build`        | Create a production build                               |
+| `npm run start`        | Serve the production build                              |
+| `npm run lint`         | Check the code with ESLint                              |
+| `npm run lint:fix`     | Fix the ESLint problems that can be fixed automatically |
+| `npm run format`       | Format every file with Prettier                         |
+| `npm run format:check` | Check formatting without changing files                 |
+| `npm run knip`         | Find unused files, dependencies and exports             |
+| `npm run quality`      | Run lint, format check, tests and Knip together         |
+
+There are no tests yet, so `npm run test` only prints a message.
+
+## Code quality
+
+Husky runs these checks for you:
+
+- **Before a commit**: ESLint and Prettier fix the staged files.
+- **Commit message**: must follow [Conventional Commits](https://www.conventionalcommits.org), such as `feat: add project page`.
+- **Before a push**: `npm run quality`.
+
+GitHub Actions runs the same quality checks on every push and on pull requests to `main` and `release/**`.

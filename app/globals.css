@@ -1,26 +1,276 @@
 @import 'tailwindcss';
 
+@theme static {
+  --color-*: initial;
+  --color-primary-50: #e7ebeb;
+  --color-primary-100: #d0d8d8;
+  --color-primary-200: #a2b1b0;
+  --color-primary-300: #738a89;
+  --color-primary-400: #456361;
+  --color-primary-500: #163c3a;
+  --color-primary-600: #12302e;
+  --color-primary-700: #0d2423;
+  --color-primary-800: #091817;
+  --color-primary-900: #040c0c;
+  --color-primary-950: #020606;
+  --color-red-50: #f9eeee;
+  --color-red-100: #f4dfdf;
+  --color-red-200: #e8bebe;
+  --color-red-300: #dd9e9e;
+  --color-red-400: #d17d7d;
+  --color-red-500: #c65d5d;
+  --color-red-600: #9e4a4a;
+  --color-red-700: #773838;
+  --color-red-800: #4f2525;
+  --color-red-900: #281313;
+  --color-red-950: #140909;
+  --color-green-50: #edf4f1;
+  --color-green-100: #dce9e4;
+  --color-green-200: #b9d3c9;
+  --color-green-300: #95beae;
+  --color-green-400: #72a893;
+  --color-green-500: #4f9278;
+  --color-green-600: #3f7560;
+  --color-green-700: #2f5848;
+  --color-green-800: #203a30;
+  --color-green-900: #101d18;
+  --color-green-950: #080f0c;
+  --color-grey-50: #f2f3f3;
+  --color-grey-100: #e7e9e8;
+  --color-grey-200: #ced2d1;
+  --color-grey-300: #b6bcb9;
+  --color-grey-400: #9da5a2;
+  --color-grey-500: #858f8b;
+  --color-grey-600: #6a726f;
+  --color-grey-700: #505653;
+  --color-grey-800: #353938;
+  --color-grey-900: #1b1d1c;
+  --color-grey-950: #0d0e0e;
+  --color-orange-50: #fbf4ed;
+  --color-orange-100: #f7eadc;
+  --color-orange-200: #f0d5ba;
+  --color-orange-300: #e8bf97;
+  --color-orange-400: #e1aa75;
+  --color-orange-500: #d99552;
+  --color-orange-600: #ae7742;
+  --color-orange-700: #825931;
+  --color-orange-800: #573c21;
+  --color-orange-900: #2b1e10;
+  --color-orange-950: #160f08;
+  --color-blue-50: #edf2f6;
+  --color-blue-100: #dde7ee;
+  --color-blue-200: #bbcfdc;
+  --color-blue-300: #98b6cb;
+  --color-blue-400: #769eb9;
+  --color-blue-500: #5486a8;
+  --color-blue-600: #436b86;
+  --color-blue-700: #325065;
+  --color-blue-800: #223643;
+  --color-blue-900: #111b22;
+  --color-blue-950: #080d11;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 15px;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* The desktop layout starts at 1280px; 768 to 1279px uses the tablet layout. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-xl: 80rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: 24px;
+  /* Height of the drip artwork at the current screen size. */
+  --drip-height: 260px;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (width >= 48rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 40px;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --gutter: clamp(64px, 100vw - 1320px, 120px);
+    --drip-height: max(260px, 100vw * 260 / 1440);
+  }
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hero backdrop logos: a small hop, a smaller rebound, then a rest. */
+  .backdrop-bounce {
+    animation: backdrop-bounce var(--bounce-time) var(--bounce-start) infinite;
+  }
+}
+
+@keyframes backdrop-bounce {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  24% {
+    transform: translateY(-8px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  48% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  60% {
+    transform: translateY(-2px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-white);
+  color: var(--color-grey-900);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 3px;
+}
+
+/* On teal, the focus ring turns white. */
+.on-teal :focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* ---------- Layout ---------- */
+
+/* Page margins, with content capped at 1200px. */
+@utility shell {
+  padding-inline: max(var(--gutter), calc(50% - 600px));
+}
+
+/* ---------- Typography ---------- */
+
+@utility type-display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-size: clamp(32px, 10.2vw, 40px);
+  line-height: 1.09;
+  @media (width >= 48rem) {
+    font-size: 55px;
+    line-height: 64px;
+  }
+  @media (width >= 80rem) {
+    font-size: 58px;
+    line-height: 68px;
+  }
+}
+
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-size: 29px;
+  line-height: 40px;
+  @media (width >= 48rem) {
+    font-size: 33px;
+    line-height: 44px;
+  }
+  @media (width >= 80rem) {
+    font-size: 37px;
+    line-height: 48px;
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 26px;
+  line-height: 36px;
+  @media (width >= 48rem) {
+    font-size: 29px;
+    line-height: 40px;
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+@utility type-body {
+  font-size: 16px;
+  line-height: 26px;
+  @media (width >= 48rem) {
+    font-size: 18px;
+    line-height: 30px;
+  }
+}
+
+/* ---------- Ink artwork (decorative) ---------- */
+
+/* Teal edge that drips down. Add scale-y-[-1] to make it rise instead. */
+@utility ink-drip {
+  height: calc(var(--drip-height) * var(--drip-scale, 1));
+  background: url('/art/splash-drip.svg') var(--drip-x, 50%) 0 / auto 100% no-repeat;
+  pointer-events: none;
+}
+
+@utility ink-side {
+  background: url('/art/splash-side.svg') 0 0 / 1440px 640px no-repeat;
+}
+
+@utility ink-featured {
+  background: url('/art/splash-featured.svg') 0 0 / 1200px 500px no-repeat;
+}
+
+@utility ink-photo {
+  background: url('/art/splash-photo.svg') 0 0 / cover no-repeat;
+}
+
+@utility ink-blob {
+  background: url('/art/splash-blob.svg') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* White band with splashed edges; the middle stretches with its content. */
+@utility ink-band {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--color-white), var(--color-white)) 0 50% / 100%
+    calc(100% - 300px) no-repeat;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    z-index: -1;
+    height: max(240px, 100vw * 240 / 1440);
+    background: 20% 0 / auto 100% no-repeat;
+  }
+  &::before {
+    top: 0;
+    background-image: url('/art/band-top.svg');
+  }
+  &::after {
+    bottom: 0;
+    background-image: url('/art/band-bottom.svg');
+  }
 }
