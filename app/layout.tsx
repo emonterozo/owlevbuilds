@@ -26,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${sora.variable} ${dmSans.variable} ${jetbrains.variable} antialiased`}
     >
       <body>
-        <a className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-primary-500 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-primary-500 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
           Skip to content
         </a>
         <Header />

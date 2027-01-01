@@ -8,13 +8,20 @@ import { SketchArt } from '@/components/art/sketch-art';
 import { WireframeArt } from '@/components/art/wireframe-art';
 import type { Project } from '@/content/projects';
 
-/** A real screenshot in the same browser frame as the placeholder artwork. */
-function BrowserFrame({ src, alt }: { src: string; alt: string }) {
+/** A real screenshot in the same browser frame as the placeholder artwork, or a dark terminal window. */
+function BrowserFrame({ src, alt, terminal }: { src: string; alt: string; terminal?: boolean }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-grey-300 bg-white">
-      <div className="flex h-8 items-center gap-1.5 bg-grey-100 px-3.5">
+    <div
+      className={`overflow-hidden rounded-xl border ${terminal ? 'border-grey-700 bg-grey-900' : 'border-grey-300 bg-white'}`}
+    >
+      <div
+        className={`flex h-8 items-center gap-1.5 px-3.5 ${terminal ? 'bg-grey-800' : 'bg-grey-100'}`}
+      >
         {[0, 1, 2].map((dot) => (
-          <span key={dot} className="size-2 rounded-full bg-grey-400" />
+          <span
+            key={dot}
+            className={`size-2 rounded-full ${terminal ? 'bg-grey-600' : 'bg-grey-400'}`}
+          />
         ))}
       </div>
       <div className="relative aspect-480/304">
@@ -36,7 +43,7 @@ function BrowserFrame({ src, alt }: { src: string; alt: string }) {
  * status, so unfinished work never looks finished.
  */
 export function CardArt({ project }: { project: Project }) {
-  const { cover, status, category, name } = project;
+  const { cover, status, category, name, terminal } = project;
   if (cover) {
     return (
       <Image
@@ -44,7 +51,7 @@ export function CardArt({ project }: { project: Project }) {
         alt={`${name} preview`}
         fill
         sizes="400px"
-        className="object-cover object-top"
+        className={terminal ? 'object-contain' : 'object-cover object-top'}
       />
     );
   }
@@ -78,7 +85,10 @@ export function CardArt({ project }: { project: Project }) {
 }
 
 /** Background that continues behind the card artwork. */
-export function cardArtBackground({ status, category }: Project) {
+export function cardArtBackground({ status, category, terminal }: Project) {
+  if (terminal) {
+    return 'bg-grey-900';
+  }
   if (status === 'Planned') {
     return 'bg-grey-50';
   }
@@ -93,8 +103,27 @@ export function cardArtBackground({ status, category }: Project) {
 
 /** Large picture at the top of a project page. */
 export function HeroArt({ project }: { project: Project }) {
+  if (project.heroImage) {
+    return (
+      <div className="relative aspect-500/452">
+        <Image
+          src={project.heroImage}
+          alt={`${project.name} screens`}
+          fill
+          sizes="(width >= 48rem) 552px, 85vw"
+          className="object-contain"
+        />
+      </div>
+    );
+  }
   if (project.cover) {
-    return <BrowserFrame src={project.cover} alt={`${project.name} main screen`} />;
+    return (
+      <BrowserFrame
+        src={project.cover}
+        alt={`${project.name} main screen`}
+        terminal={project.terminal}
+      />
+    );
   }
   if (project.status === 'Completed') {
     return project.category === 'Custom software' ? (

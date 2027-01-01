@@ -27,94 +27,103 @@ export type Project = {
   /** Images in /public, e.g. "/projects/my-app/home.png". Artwork is shown until you add them. */
   cover?: string;
   screenshots?: { src: string; alt: string }[];
+  terminal?: boolean;
+  heroImage?: string;
+  phoneImage?: string;
 };
-
-const repo = 'https://github.com/your-username';
-const technologies = ['Technology', 'Technology', 'Technology'];
-const summary = 'One or two sentences on what this project does and who it is for.';
-const intro =
-  'One or two sentences on what this project does, who it is for and the problem it solves.';
-const problem =
-  'Two or three sentences on what was difficult or missing before this project, and who it affected.';
-const solution =
-  'Two or three sentences on what you built and how it solves the problem for the people who use it.';
-const features = ['First main feature', 'Second main feature', 'Third main feature'].map(
-  (title) => ({
-    title,
-    description: 'One or two sentences on what this feature does and why it is useful.',
-  }),
-);
-const howItsBuilt: Project['howItsBuilt'] = {
-  description:
-    'Three or four sentences on the technical side: how the parts fit together, a decision you made and why, and what you learned while building it.',
-  parts: [
-    { label: 'Front end', icon: 'web' },
-    { label: 'Backend', icon: 'backend' },
-    { label: 'Database', icon: 'database' },
-  ],
-};
-
-const placeholder = { summary, intro, technologies, githubUrl: repo, problem, solution, features };
 
 export const projects: Project[] = [
   {
-    ...placeholder,
-    slug: 'featured-project',
-    name: 'Featured project name',
+    slug: 'forgekit',
+    name: 'Forgekit',
     status: 'Completed',
-    category: 'Website',
+    category: 'Custom software',
     featured: true,
+    terminal: true,
     summary:
-      'Two or three sentences on the problem this project solves, who it is for and what makes it useful.',
-    technologies: [...technologies, 'Technology'],
-    liveUrl: 'https://example.com',
-    howItsBuilt,
+      'A CLI that sets up linting, formatting, Git hooks and GitHub workflows, so you can skip the repetitive setup and start building.',
+    intro:
+      'ForgeKit detects your framework and prepares your development tools from the command line. It supports Next.js, Expo, NestJS and Flutter.',
+    problem:
+      'Every new project starts with the same work: configuring linting, formatting, Git hooks and commit rules. Repeating it by hand takes time away from building, and small differences between projects add up.',
+    solution:
+      'ForgeKit turns that setup into a few commands. It detects the framework, installs the right tools and generates their configuration, so each project starts with consistent standards.',
+    technologies: ['TypeScript', 'Node.js', 'Commander', 'Clack', 'Figlet', 'Picocolors'],
+    githubUrl: 'https://github.com/emonterozo/forgekit',
+    features: [
+      {
+        title: 'Automatic project detection',
+        description:
+          'Recognizes Next.js, Expo, NestJS and Flutter projects and applies the matching setup.',
+      },
+      {
+        title: 'Development tools setup',
+        description:
+          'Installs and configures tools for linting, formatting, Git hooks and commit messages, based on your framework.',
+      },
+      {
+        title: 'GitHub and Renovate setup',
+        description:
+          'Generates a code quality workflow, a pull request template and a Renovate configuration for dependency updates.',
+      },
+    ],
+    cover: '/projects/forgekit/cover.webp',
+    screenshots: [
+      {
+        src: '/projects/forgekit/init.webp',
+        alt: 'ForgeKit in a terminal, setting up ESLint, Prettier, Knip, Husky and CommitLint',
+      },
+      {
+        src: '/projects/forgekit/github.webp',
+        alt: 'ForgeKit in a terminal, setting up GitHub workflow and pull request files',
+      },
+      {
+        src: '/projects/forgekit/renovate.webp',
+        alt: 'ForgeKit in a terminal, setting up Renovate for dependency updates',
+      },
+    ],
   },
   {
-    ...placeholder,
-    slug: 'project-2',
-    name: 'Project name 2',
-    status: 'In progress',
-    category: 'Mobile app',
-    onHomepage: true,
-    howItsBuilt,
-  },
-  {
-    ...placeholder,
-    slug: 'project-3',
-    name: 'Project name 3',
+    slug: 'hoot',
+    name: 'HOOT',
     status: 'Completed',
-    category: 'Custom software',
-    liveUrl: 'https://example.com',
-    howItsBuilt,
-  },
-  {
-    ...placeholder,
-    slug: 'project-4',
-    name: 'Project name 4',
-    status: 'Planned',
-    category: 'Custom software',
-    onHomepage: true,
-    solution:
-      'Two or three sentences on what you plan to build and how it would solve the problem.',
-  },
-  {
-    ...placeholder,
-    slug: 'project-5',
-    name: 'Project name 5',
-    status: 'Archived',
-    category: 'Website',
-    onHomepage: true,
-    howItsBuilt,
-  },
-  {
-    ...placeholder,
-    slug: 'project-6',
-    name: 'Project name 6',
-    status: 'Planned',
     category: 'Mobile app',
+    onHomepage: true,
+    summary:
+      'An alarm app that keeps ringing until you finish a challenge, such as solving math, scanning QR codes or taking steps.',
+    intro:
+      'HOOT is an alarm app that replaces the usual Stop button with quick challenges that get your brain and body moving.',
+    problem:
+      'Most alarms can be dismissed with one tap, which makes it easy to go back to sleep. They also do little to help you build a consistent morning routine.',
     solution:
-      'Two or three sentences on what you plan to build and how it would solve the problem.',
+      'HOOT keeps ringing until you solve a math problem, scan QR codes, shake your phone or take a few steps. It also records your wake-up history, so you can see your progress.',
+    technologies: ['Flutter', 'Dart', 'Drift', 'Provider', 'Mobile Scanner', 'Sensors Plus'],
+    githubUrl: 'https://github.com/emonterozo/hoot',
+    features: [
+      {
+        title: 'Brain challenges',
+        description: 'Solve quick math problems to turn off your alarm.',
+      },
+      {
+        title: 'Movement challenges',
+        description: 'Scan QR codes, shake your phone or take steps to get out of bed.',
+      },
+      {
+        title: 'Wake-up history',
+        description: 'See your past wake-ups and a weekly graph of your progress.',
+      },
+    ],
+    cover: '/projects/hoot/cover.webp',
+    heroImage: '/projects/hoot/hero.webp',
+    phoneImage: '/projects/hoot/new-alarm.webp',
+    screenshots: [
+      {
+        src: '/projects/hoot/challenges.webp',
+        alt: 'Three HOOT screens: a ringing alarm asking for a challenge, a math problem, and an introduction to the moving challenges',
+      },
+      { src: '/projects/hoot/ringing.webp', alt: 'HOOT alarm ringing at 13:42' },
+      { src: '/projects/hoot/scan-qr.webp', alt: 'HOOT challenge that asks you to scan QR codes' },
+    ],
   },
 ];
 

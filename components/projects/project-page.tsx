@@ -97,8 +97,9 @@ function Overview({ project }: { project: Project }) {
 }
 
 function Features({ project }: { project: Project }) {
-  // Only finished work gets a finished-looking picture.
-  const showPhone = project.status === 'Completed';
+  // Only finished work gets a finished-looking picture, and a terminal tool has no phone screen.
+  const showPhone =
+    Boolean(project.phoneImage) || (project.status === 'Completed' && !project.terminal);
   const FeatureIcon = project.status === 'Planned' ? PlannedIcon : CheckIcon;
   return (
     <section
@@ -134,7 +135,19 @@ function Features({ project }: { project: Project }) {
             aria-hidden="true"
             className="ink-blob absolute top-0 right-0 h-154.75 w-108 -scale-x-100 md:top-14 md:h-135 md:w-[90%] xl:top-3 xl:h-165.5 xl:w-full"
           />
-          <PhoneMock className="absolute top-19.5 right-8.75 w-60 md:top-31.5 md:right-9.5 md:w-51.5 xl:top-23.5 xl:right-[max(var(--gutter)+30px,100%-570px)] xl:w-63.5" />
+          {project.phoneImage ? (
+            <div className="absolute top-19.5 right-8.75 w-60 md:top-31.5 md:right-9.5 md:w-51.5 xl:top-23.5 xl:right-[max(var(--gutter)+30px,100%-570px)] xl:w-63.5 aspect-254/522">
+              <Image
+                src={project.phoneImage}
+                alt={`${project.name} screen`}
+                fill
+                sizes="254px"
+                className="object-contain"
+              />
+            </div>
+          ) : (
+            <PhoneMock className="absolute top-19.5 right-8.75 w-60 md:top-31.5 md:right-9.5 md:w-51.5 xl:top-23.5 xl:right-[max(var(--gutter)+30px,100%-570px)] xl:w-63.5" />
+          )}
         </div>
       )}
     </section>
@@ -201,6 +214,11 @@ function Screenshots({ project }: { project: Project }) {
   const large = `${frame} col-span-2 aspect-[792/520] xl:col-span-1 xl:row-span-2`;
   const small = `${frame} aspect-[163/179] md:aspect-[336/242] xl:aspect-auto`;
   const shots = project.screenshots;
+  // Terminal text needs width, so on phone these stack and keep their left edge.
+  const terminalLarge = `${large} bg-grey-900 max-md:aspect-square`;
+  const terminalSmall = `${frame} bg-grey-900 col-span-2 aspect-[562/363] md:col-span-1 xl:aspect-auto`;
+  const largeShot = project.terminal ? terminalLarge : large;
+  const smallShot = project.terminal ? terminalSmall : small;
 
   return (
     <section aria-labelledby="screenshots-title" className="shell pt-6 md:pt-9">
@@ -210,13 +228,13 @@ function Screenshots({ project }: { project: Project }) {
       <div className="mt-4 grid grid-cols-2 gap-4 md:mt-7 xl:grid-cols-[792fr_384fr] xl:gap-6">
         {shots ? (
           shots.map(({ src, alt }, index) => (
-            <div key={src} className={index % 3 === 0 ? large : `${small} xl:min-h-62`}>
+            <div key={src} className={index % 3 === 0 ? largeShot : `${smallShot} xl:min-h-62`}>
               <Image
                 src={src}
                 alt={alt}
                 fill
                 sizes="(width >= 80rem) 792px, 100vw"
-                className="object-cover object-top"
+                className={`object-cover ${project.terminal ? 'object-top-left' : 'object-top'}`}
               />
             </div>
           ))
