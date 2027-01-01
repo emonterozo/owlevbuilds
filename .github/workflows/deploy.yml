@@ -19,12 +19,26 @@ on:
         default: preview
 
 jobs:
+  validate:
+    name: Validate Deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate branch
+        run: |
+          if [[ "${{ inputs.environment }}" == "production" && "${{ inputs.branch }}" != "main" ]]; then
+            echo "::error::Production deployment is only allowed from main branch."
+            exit 1
+          fi
+
+          echo "Deployment configuration is valid."
+
   ci:
     name: Run Code Quality
     uses: ./.github/workflows/ci.yml
 
   deploy:
     name: Deploy ${{ inputs.branch }} to ${{ inputs.environment }}
+    needs: ci
     runs-on: ubuntu-latest
 
     steps:
